@@ -15,7 +15,7 @@
 | `commands/release.md`          | `/release <start\|finish> <version>`                 |
 | `commands/hotfix.md`           | `/hotfix <start\|finish> <name>`                     |
 
-Repository: `https://github.com/mohidulislam24/gitflow-agent`
+Repository: `https://github.com/mohidulislam24/gitflow-cli-agent`
 Raw files: `https://raw.githubusercontent.com/mohidulislam24/gitflow-cli-agent/main/install.md`
 
 ## Steps
