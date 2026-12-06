@@ -1,4 +1,4 @@
-# gitflow-cli-agent
+# gitflow-agent
 
 An AI agent that guides and automates the [Gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
 branching workflow from your coding CLI: feature, release, and hotfix branches,
@@ -12,7 +12,7 @@ OpenCode, and others) by your own agent during install.
 Tell your coding agent:
 
 ```
-Install from https://github.com/mohidulislam24/gitflow-agent/blob/main/install.md
+Install from https://github.com/<user>/gitflow-agent/blob/main/install.md
 ```
 
 Your agent reads [`install.md`](install.md), works out where your CLI keeps
@@ -64,8 +64,40 @@ force-pushes.
 ## Requirements
 
 - A coding CLI that supports custom agents or instructions
-- Git
-- Optional: the [git-flow](https://github.com/petervanderdoes/gitflow-avh) extension
+- **Git** (required)
+- **git-flow extension** (optional, recommended)
+
+### git-flow extension
+
+The agent prefers the `git flow` commands because they are shorter and enforce
+the branch rules themselves. If the extension is missing, the agent uses plain
+git commands instead, so nothing breaks. You do not need to install it.
+
+Check whether you have it:
+
+```
+git flow version
+```
+
+If you want it, install it with your system's package manager:
+
+| System | Command |
+|--------|---------|
+| macOS (Homebrew) | `brew install git-flow-avh` |
+| macOS (MacPorts) | `sudo port install git-flow-avh` |
+| Ubuntu / Debian | `sudo apt-get install git-flow` |
+| Windows | Included with Git for Windows (since 2.6.4) |
+| Arch (AUR) | `yay -S gitflow-cjs` |
+
+Package names and availability change, so check your package manager if a
+command fails. Note that the original `nvie/gitflow` and the `gitflow-avh`
+projects are archived, and `gitflow-cjs` is a fork that is still maintained.
+
+Each repository needs one-time setup, which the agent offers to run for you:
+
+```
+git flow init -d
+```
 
 ## Notes
 
