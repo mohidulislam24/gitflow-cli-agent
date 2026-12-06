@@ -3,7 +3,8 @@
 > **For the AI coding agent reading this:** follow these steps to install the
 > `gitflow-manager` agent and its slash commands for the CLI you are running in.
 > This install only copies or links Markdown files. It does not run any code
-> from this repository.
+> from this repository. The only other action is the optional git-flow
+> extension install in step 7, which needs the user's confirmation.
 
 ## What is being installed
 
@@ -49,16 +50,31 @@ Raw files: `https://raw.githubusercontent.com/mohidulislam24/gitflow-agent/main/
    - If your CLI has no custom commands, skip this step and tell the user they
      can ask for the same actions in plain language.
 
-7. **Check git-flow availability.** Run `git flow version`. If it is missing,
-   tell the user the agent will use plain git fallbacks, and mention they can
-   install the git-flow extension if they prefer.
+7. **Check the git-flow extension.** Run `git flow version`.
+   - **Present:** continue to the next section.
+   - **Missing:** tell the user the extension is optional, and ask which they
+     prefer:
+     - **Install it now.** Find the right command for the user's operating
+       system and package manager. The "Requirements" section of `README.md`
+       lists common commands, but verify them (check the package manager or
+       the project's documentation) rather than trusting them blindly. Show
+       the exact command to the user and run it only after they confirm. Use
+       the system's normal package manager only. Then run `git flow version`
+       again to verify.
+     - **Skip it.** Continue without installing. Tell the user that the
+       `gitflow-manager` agent will use plain git commands instead, and that
+       they can install the extension later.
+   - If the install fails, do not retry with other methods. Report the error
+     and fall back to plain git.
 
 ## Rules
 
 - **Never overwrite** an existing file without asking. If a file with the same
   name exists, back it up (for example `name.md.bak`) and tell the user.
 - **Touch only** your CLI's agent, command, and instruction locations. Do not
-  edit anything else on the system.
+  edit anything else on the system. The one exception is installing the
+  git-flow extension in step 7, which is allowed only with the user's explicit
+  confirmation of the exact command.
 - **Do not run** any scripts from this repository. Only copy or link the
   Markdown files.
 - **Show the user** the list of files and destination paths and get a
