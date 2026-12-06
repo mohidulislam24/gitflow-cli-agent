@@ -12,7 +12,7 @@ OpenCode, and others) by your own agent during install.
 Tell your coding agent:
 
 ```
-Install from https://github.com/<user>/gitflow-agent/blob/main/install.md
+Install from https://github.com/mohidulislam24/gitflow-cli-agent/blob/main/install.md
 ```
 
 Your agent reads [`install.md`](install.md), works out where your CLI keeps
